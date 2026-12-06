@@ -8,6 +8,6 @@ export default function handler(req, res) {
     return res.status(401).json({ error: 'Invalid admin password' });
   }
 
-  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '24h' });
+  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '960h' });
   res.status(200).json({ token });
 }
